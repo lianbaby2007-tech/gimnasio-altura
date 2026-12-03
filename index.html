@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gimnasio Altura en La Paz: clases, horarios, planes y calculadora de IMC.">
+<title>Gimnasio Altura | La Paz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="nav">
+  <a class="logo" href="#inicio">Altura</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+  <nav id="menu">
+    <a href="#clases">Clases</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#planes">Planes</a>
+    <a href="#imc">Calculadora IMC</a>
+    <a href="#contacto" class="btn small">Inscribirme</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="inicio">
+    <h1>Entrena a 3.600 metros. Todo lo demás se siente fácil.</h1>
+    <p>Pesas, funcional y clases guiadas en el centro de La Paz. Primera semana gratis.</p>
+    <a class="btn" href="#contacto">Reservar semana gratis</a>
+  </section>
+
+  <section id="clases">
+    <h2>Clases</h2>
+    <div class="grid">
+      <article class="card"><h3>Fuerza</h3><p>Sentadilla, peso muerto y press con técnica supervisada. Para todos los niveles.</p></article>
+      <article class="card"><h3>Funcional</h3><p>Circuitos de 45 minutos para ganar resistencia y movilidad.</p></article>
+      <article class="card"><h3>Spinning</h3><p>Ciclismo indoor con música, intervalos y 20 bicicletas.</p></article>
+      <article class="card"><h3>Yoga</h3><p>Estiramiento y respiración para recuperarte después de entrenar.</p></article>
+    </div>
+  </section>
+
+  <section id="horarios" class="alt">
+    <h2>Horarios de clases</h2>
+    <div class="filters" role="group" aria-label="Filtrar por día">
+      <button class="chip active" data-dia="todos">Todos</button>
+      <button class="chip" data-dia="Lunes">Lunes</button>
+      <button class="chip" data-dia="Martes">Martes</button>
+      <button class="chip" data-dia="Miércoles">Miércoles</button>
+      <button class="chip" data-dia="Jueves">Jueves</button>
+      <button class="chip" data-dia="Viernes">Viernes</button>
+    </div>
+    <ul class="schedule" id="schedule"></ul>
+  </section>
+
+  <section id="planes">
+    <h2>Planes</h2>
+    <div class="grid three">
+      <article class="card"><h3>Básico</h3><p class="price">Bs 150<span>/mes</span></p><p>Sala de pesas, de 6:00 a 14:00.</p></article>
+      <article class="card featured"><h3>Completo</h3><p class="price">Bs 220<span>/mes</span></p><p>Sala y todas las clases, horario libre.</p></article>
+      <article class="card"><h3>Estudiante</h3><p class="price">Bs 120<span>/mes</span></p><p>Plan completo con carnet universitario vigente.</p></article>
+    </div>
+  </section>
+
+  <section id="imc" class="alt">
+    <h2>Calculadora de IMC</h2>
+    <p class="lead">Ingresa tu peso y estatura para estimar tu índice de masa corporal. Es una referencia general, no un diagnóstico.</p>
+    <div class="imc">
+      <label for="peso">Peso (kg)</label>
+      <input id="peso" type="number" min="20" max="300" inputmode="decimal" placeholder="Ej. 70">
+      <label for="altura">Estatura (cm)</label>
+      <input id="altura" type="number" min="100" max="250" inputmode="decimal" placeholder="Ej. 170">
+      <button class="btn" id="calc" type="button">Calcular IMC</button>
+      <p id="imcOut" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Reserva tu semana gratis</h2>
+    <form id="form" novalidate>
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="name">
+      <span class="err" id="e-nombre"></span>
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <span class="err" id="e-email"></span>
+      <label for="tel">Celular</label>
+      <input id="tel" name="tel" type="tel" inputmode="numeric" placeholder="8 dígitos, ej. 71234567">
+      <span class="err" id="e-tel"></span>
+      <label for="plan">Plan de interés</label>
+      <select id="plan"><option>Básico</option><option selected>Completo</option><option>Estudiante</option></select>
+      <button class="btn" type="submit">Enviar solicitud</button>
+      <p id="ok" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Gimnasio Altura · Av. Camacho 1234, La Paz · Lunes a viernes 6:00–22:00</p>
+  <p>Proyecto académico de HTML5, CSS3 y JavaScript.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
